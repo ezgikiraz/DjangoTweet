@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <h1 class="mb-4 text-center">Addtweet page</h1>
+            <form action="" method="POST">
+                {% csrf_token %}
+                
+                <div class="mb-3">
+                    <label for="message" class="form-label">message</label>
+                    <input type="text" class="form-control" id="message" name="message">
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Send Tweet</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

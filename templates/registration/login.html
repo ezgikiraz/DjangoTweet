@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+{% if user.is_authenticated %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-md-6 col-lg-4">
+        <div class="card shadow p-4 text-center">
+            <h2 class="mb-3">Welcome {{ user.username }}</h2>
+            <p class="mb-4">You are already logged in.</p>
+            <a href="{% url 'tweetapp:listtweet' %}" class="btn btn-primary w-100 mb-2">Go to Tweets</a>
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-secondary w-100">Logout</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% else %}
+{% if form.errors %}
+<p class="text-danger text-center mt-3">Your username and password didn't match. Please try again.</p>
+{% endif %}
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-md-6 col-lg-4">
+        <div class="card shadow p-4">
+            <h2 class="text-center mb-4">Login</h2>
+            <form method="POST" action="{% url 'login' %}">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-primary w-100">Login</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

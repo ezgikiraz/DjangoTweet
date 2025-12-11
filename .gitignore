@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Django database (kesinlikle GitHub'a çıkmasın!)
+db.sqlite3
+
+# Django static & media (lokal oluşturulan dosyalar)
+staticfiles/
+media/
+
+# Sanal ortam (venv)
+venv/
+env/
+.env
+.env.*
+
+# VSCode klasörü
+.vscode/
+
+# Migrations dosyaları saklanabilir, problem yok ama istersen ignore edebilirsin
+# */migrations/*.pyc
